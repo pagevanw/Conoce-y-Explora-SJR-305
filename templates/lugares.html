@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lugares Turísticos - San José del Rincón</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+    <header class="hero-sjr compacto">
+        <h1 data-es="Lugares Turísticos" data-en="Tourist Places">Lugares Turísticos</h1>
+        <p data-es="Toca o pasa el cursor sobre cada imagen para descubrir cómo llegar y qué transporte utilizar" data-en="Tap or hover over each image to discover how to get there and which transport to use">Toca o pasa el cursor sobre cada imagen para descubrir cómo llegar y qué transporte utilizar</p>
+    </header>
+
+    <nav class="menu-principal">
+        <a href="{{ url_for('pagina_principal') }}" data-es="Inicio" data-en="Home">Inicio</a>
+        <a href="{{ url_for('lugares') }}" class="activo" data-es="Lugares turísticos" data-en="Tourist Places">Lugares turísticos</a>
+        <a href="{{ url_for('ubicaciones') }}" data-es="Ubicaciones" data-en="Locations">Ubicaciones</a>
+        <a href="{{ url_for('horarios') }}" data-es="Horarios" data-en="Schedules">Horarios</a>
+        <a href="{{ url_for('hospedaje') }}" data-es="Hospedaje" data-en="Lodging">Hospedaje</a>
+        <a href="{{ url_for('servicios') }}" data-es="Servicios" data-en="Services">Servicios</a>
+        <a href="{{ url_for('resenas') }}" data-es="Reseñas" data-en="Reviews">Reseñas</a>
+        <a href="{{ url_for('informacion') }}" data-es="Información" data-en="Information">Información</a>
+        <button id="btn-idioma" class="btn-idioma">🌐 English</button>
+    </nav>
+
+    <main class="contenedor">
+        <div class="grid-tarjetas">
+
+            <!-- 1. San José Centro -->
+            <article class="tarjeta tarjeta-lugar-interactiva" onclick="this.classList.toggle('activo-transporte')">
+                <div>
+                    <div class="visor-interactivo">
+                        <img src="{{ url_for('static', filename='imagenes/cabecera_municipal.jpg') }}" alt="San José Centro">
+                        <span class="pista-tocar" data-es="👆 Toca para ver transporte" data-en="👆 Tap for transport">👆 Toca para ver transporte</span>
+                        <div class="panel-transporte">
+                            <h4 data-es="🚐 Cómo llegar y Transporte:" data-en="🚐 How to get there & Transport:">🚐 Cómo llegar y Transporte:</h4>
+                            <p data-es="Autobuses directos desde Atlacomulco, Villa Victoria o El Oro hasta la terminal del centro. En auto particular por la carretera Villa Victoria - El Oro." data-en="Direct buses from Atlacomulco, Villa Victoria, or El Oro to the downtown terminal. By car via the Villa Victoria - El Oro highway.">Autobuses directos desde Atlacomulco, Villa Victoria o El Oro hasta la terminal del centro. En auto particular por la carretera Villa Victoria - El Oro.</p>
+                        </div>
+                    </div>
+                    <span class="etiqueta" data-es="Cabecera Municipal" data-en="Municipal Seat">Cabecera Municipal</span>
+                    <h3>1. San José Centro</h3>
+                    <p data-es="Corazón comercial y cultural del municipio, ideal para caminar por su plaza y probar gastronomía típica." data-en="Commercial and cultural heart of the municipality, ideal for walking around its square and tasting local cuisine.">Corazón comercial y cultural del municipio, ideal para caminar por su plaza y probar gastronomía típica.</p>
+                </div>
+                <
+            </article>
+
+            <!-- 2. Parroquia del Señor San José -->
+            <article class="tarjeta tarjeta-lugar-interactiva" onclick="this.classList.toggle('activo-transporte')">
+                <div>
+                    <div class="visor-interactivo">
+                        <img src="{{ url_for('static', filename='imagenes/parroquia.jpg') }}" alt="Parroquia del Señor San José">
+                        <span class="pista-tocar" data-es="👆 Toca para ver transporte" data-en="👆 Tap for transport">👆 Toca para ver transporte</span>
+                        <div class="panel-transporte">
+                            <h4 data-es="🚶 Cómo llegar y Transporte:" data-en="🚶 How to get there & Transport:">🚶 Cómo llegar y Transporte:</h4>
+                            <p data-es="Ubicada a unos pasos de la plaza principal. Se llega caminando desde la base de taxis y autobuses del centro." data-en="Located just steps from the main square. Easily reachable on foot from the downtown taxi and bus terminal.">Ubicada a unos pasos de la plaza principal. Se llega caminando desde la base de taxis y autobuses del centro.</p>
+                        </div>
+                    </div>
+                    <span class="etiqueta" data-es="Patrimonio Religioso" data-en="Religious Heritage">Patrimonio Religioso</span>
+                    <h3>2. Parroquia del Señor San José</h3>
+                    <p data-es="Templo principal de la cabecera municipal y centro de las festividades patronales más importantes." data-en="Main temple of the municipal seat and center of the most important patron saint festivities.">Templo principal de la cabecera municipal y centro de las festividades patronales más importantes.</p>
+                </div>
+                
+            </article>
+
+            <!-- 3. Santuario La Mesa -->
+            <article class="tarjeta tarjeta-lugar-interactiva" onclick="this.classList.toggle('activo-transporte')">
+                <div>
+                    <div class="visor-interactivo">
+                        <img src="{{ url_for('static', filename='imagenes/santuario.jpg') }}" alt="Santuario La Mesa">
+                        <span class="pista-tocar" data-es="👆 Toca para ver transporte" data-en="👆 Tap for transport">👆 Toca para ver transporte</span>
+                        <div class="panel-transporte">
+                            <h4 data-es="🚕 Cómo llegar y Transporte:" data-en="🚕 How to get there & Transport:">🚕 Cómo llegar y Transporte:</h4>
+                            <p data-es="Taxis colectivos o camionetas rurales desde San José Centro rumbo a Ejido La Mesa (aprox. 25 min por camino boscoso pavimentado)." data-en="Shared taxis or rural vans from San José Centro towards Ejido La Mesa (approx. 25 min along a paved forest road).">Taxis colectivos o camionetas rurales desde San José Centro rumbo a Ejido La Mesa (aprox. 25 min por camino boscoso pavimentado).</p>
+                        </div>
+                    </div>
+                    <span class="etiqueta" data-es="Reserva Natural" data-en="Nature Reserve">Reserva Natural</span>
+                    <h3>3. Santuario La Mesa</h3>
+                    <p data-es="Bosque de oyameles perteneciente a la Reserva de la Mariposa Monarca con miradores, senderos y cabañas." data-en="Oyamel fir forest belonging to the Monarch Butterfly Reserve with viewpoints, trails, and cabins.">Bosque de oyameles perteneciente a la Reserva de la Mariposa Monarca con miradores, senderos y cabañas.</p>
+                </div>
+            </article>
+
+            <!-- 4. Ex Hac. San Onofre -->
+            <article class="tarjeta tarjeta-lugar-interactiva" onclick="this.classList.toggle('activo-transporte')">
+                <div>
+                    <div class="visor-interactivo">
+                        <img src="{{ url_for('static', filename='imagenes/hacienda.jpg') }}" alt="Ex Hac. San Onofre">
+                        <span class="pista-tocar" data-es="👆 Toca para ver transporte" data-en="👆 Tap for transport">👆 Toca para ver transporte</span>
+                        <div class="panel-transporte">
+                            <h4 data-es="🚐 Cómo llegar y Transporte:" data-en="🚐 How to get there & Transport:">🚐 Cómo llegar y Transporte:</h4>
+                            <p data-es="Transporte colectivo o taxi desde la base de San José Centro hacia la comunidad de San Onofre, o en auto particular siguiendo la ruta local." data-en="Public van or taxi from the San José Centro stand towards the San Onofre community, or by private car following the local route.">Transporte colectivo o taxi desde la base de San José Centro hacia la comunidad de San Onofre, o en auto particular siguiendo la ruta local.</p>
+                        </div>
+                    </div>
+                    <span class="etiqueta" data-es="Historia" data-en="History">Historia</span>
+                    <h3>4. Ex Hacienda San Onofre</h3>
+                    <p data-es="Antigua finca con arquitectura tradicional que conserva la memoria agrícola de la región." data-en="Former estate with traditional architecture that preserves the agricultural memory of the region.">Antigua finca con arquitectura tradicional que conserva la memoria agrícola de la región.</p>
+                </div>
+            </article>
+
+            <!-- 5. Ex Hac. La Providencia -->
+            <article class="tarjeta tarjeta-lugar-interactiva" onclick="this.classList.toggle('activo-transporte')">
+                <div>
+                    <div class="visor-interactivo">
+                        <img src="{{ url_for('static', filename='imagenes/providencia.jpg') }}" alt="Ex Hac. La Providencia">
+                        <span class="pista-tocar" data-es="👆 Toca para ver transporte" data-en="👆 Tap for transport">👆 Toca para ver transporte</span>
+                        <div class="panel-transporte">
+                            <h4 data-es="🚗 Cómo llegar y Transporte:" data-en="🚗 How to get there & Transport:">🚗 Cómo llegar y Transporte:</h4>
+                            <p data-es="Taxis locales desde el centro del municipio hacia La Providencia (15-20 min) o acceso en vehículo particular por caminos rurales señalizados." data-en="Local taxis from downtown towards La Providencia (15-20 min) or private car access via signposted rural roads.">Taxis locales desde el centro del municipio hacia La Providencia (15-20 min) o acceso en vehículo particular por caminos rurales señalizados.</p>
+                        </div>
+                    </div>
+                    <span class="etiqueta" data-es="Historia" data-en="History">Historia</span>
+                    <h3>5. Ex Hacienda La Providencia</h3>
+                    <p data-es="Construcción histórica rodeada de campos abiertos y paisajes rurales tradicionales." data-en="Historic building surrounded by open fields and traditional rural landscapes.">Construcción histórica rodeada de campos abiertos y paisajes rurales tradicionales.</p>
+                </div>
+            </article>
+
+            <!-- 6. UMA Las Rosas -->
+            <article class="tarjeta tarjeta-lugar-interactiva" onclick="this.classList.toggle('activo-transporte')">
+                <div>
+                    <div class="visor-interactivo">
+                        <img src="{{ url_for('static', filename='imagenes/uma.jpg') }}" alt="UMA Las Rosas">
+                        <span class="pista-tocar" data-es="👆 Toca para ver transporte" data-en="👆 Tap for transport">👆 Toca para ver transporte</span>
+                        <div class="panel-transporte">
+                            <h4 data-es="🚙 Cómo llegar y Transporte:" data-en="🚙 How to get there & Transport:">🚙 Cómo llegar y Transporte:</h4>
+                            <p data-es="Se recomienda taxi desde San José Centro o vehículo particular debido a que se ubica en zona forestal y ecológica." data-en="A taxi from San José Centro or a private vehicle is recommended as it is located in a forested ecological zone.">Se recomienda taxi desde San José Centro o vehículo particular debido a que se ubica en zona forestal y ecológica.</p>
+                        </div>
+                    </div>
+                    <span class="etiqueta" data-es="Ecoturismo" data-en="Ecotourism">Ecoturismo</span>
+                    <h3>6. UMA Las Rosas</h3>
+                    <p data-es="Unidad de Manejo para la Conservación de la Vida Silvestre dedicada al cuidado ambiental." data-en="Wildlife Conservation Management Unit dedicated to environmental protection and nature.">Unidad de Manejo para la Conservación de la Vida Silvestre dedicada al cuidado ambiental.</p>
+                </div>
+            </article>
+
+            <!-- 7. Lienzo Charro -->
+            <article class="tarjeta tarjeta-lugar-interactiva" onclick="this.classList.toggle('activo-transporte')">
+                <div>
+                    <div class="visor-interactivo">
+                        <img src="{{ url_for('static', filename='imagenes/lienzo.jpg') }}" alt="Lienzo Charro">
+                        <span class="pista-tocar" data-es="👆 Toca para ver transporte" data-en="👆 Tap for transport">👆 Toca para ver transporte</span>
+                        <div class="panel-transporte">
+                            <h4 data-es="🚕 Cómo llegar y Transporte:" data-en="🚕 How to get there & Transport:">🚕 Cómo llegar y Transporte:</h4>
+                            <p data-es="A pocos minutos del centro de San José del Rincón; puedes llegar en taxi local en 5 minutos o caminando desde la cabecera." data-en="Just minutes from downtown San José del Rincón; reachable by local taxi in 5 minutes or on foot from the center.">A pocos minutos del centro de San José del Rincón; puedes llegar en taxi local en 5 minutos o caminando desde la cabecera.</p>
+                        </div>
+                    </div>
+                    <span class="etiqueta" data-es="Tradición Charra" data-en="Charro Tradition">Tradición Charra</span>
+                    <h3>7. Lienzo Charro</h3>
+                    <p data-es="Escenario de charreadas, competencias ecuestres y eventos culturales durante las ferias locales." data-en="Venue for charreadas, equestrian competitions, and cultural events during local fairs.">Escenario de charreadas, competencias ecuestres y eventos culturales durante las ferias locales.</p>
+                </div>
+            </article>
+
+            <!-- 8. San Antonio Pueblo Nuevo -->
+            <article class="tarjeta tarjeta-lugar-interactiva" onclick="this.classList.toggle('activo-transporte')">
+                <div>
+                    <div class="visor-interactivo">
+                        <img src="{{ url_for('static', filename='imagenes/pueblonuevo.jpg') }}" alt="San Antonio Pueblo Nuevo">
+                        <span class="pista-tocar" data-es="👆 Toca para ver transporte" data-en="👆 Tap for transport">👆 Toca para ver transporte</span>
+                        <div class="panel-transporte">
+                            <h4 data-es="🚐 Cómo llegar y Transporte:" data-en="🚐 How to get there & Transport:">🚐 Cómo llegar y Transporte:</h4>
+                            <p data-es="Combies y taxis de ruta desde la base de San José Centro con destino directo a San Antonio Pueblo Nuevo." data-en="Route vans and taxis from the San José Centro terminal heading directly to San Antonio Pueblo Nuevo.">Combies y taxis de ruta desde la base de San José Centro con destino directo a San Antonio Pueblo Nuevo.</p>
+                        </div>
+                    </div>
+                    <span class="etiqueta" data-es="Comunidad" data-en="Community">Comunidad</span>
+                    <h3>8. San Antonio Pueblo Nuevo</h3>
+                    <p data-es="Comunidad rodeada de bosques con gran calidez humana y tradiciones mazahuas arraigadas." data-en="Community surrounded by forests with warm hospitality and deep-rooted Mazahua traditions.">Comunidad rodeada de bosques con gran calidez humana y tradiciones mazahuas arraigadas.</p>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <footer class="pie-pagina">
+        <p data-es="© 2026 · Turismo San José del Rincón" data-en="© 2026 · San José del Rincón Tourism">&copy; 2026 · Turismo San José del Rincón</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/traductor.js') }}"></script>
+</body>
+</html>

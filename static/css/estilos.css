@@ -1,0 +1,355 @@
+:root {
+    --vino: #6b3044;
+    --vino-oscuro: #4a1e2d;
+    --vino-claro: #9e4b67;
+    --rosa-suave: #f9f4f5;
+    --borde-rosa: #e5c6cf;
+    --texto: #333333;
+    --texto-secundario: #555555;
+
+    --fuente-titulo: 'Playfair Display', Georgia, serif;
+    --fuente-cuerpo: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+    --fuente-acento: 'Caveat', cursive;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--fuente-cuerpo);
+    background-color: var(--rosa-suave);
+    color: var(--texto);
+    line-height: 1.65;
+}
+
+h1, h2, h3 {
+    font-family: var(--fuente-titulo);
+    letter-spacing: 0.2px;
+}
+
+/* Navegación uniforme */
+nav.menu-principal {
+    background-color: var(--vino);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav.menu-principal a {
+    font-family: var(--fuente-cuerpo);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+nav.menu-principal a:hover,
+nav.menu-principal a.activo {
+    background-color: var(--vino-oscuro);
+    transform: translateY(-1px);
+}
+
+/* Botón de idioma */
+.btn-idioma {
+    background-color: #ffffff;
+    color: var(--vino);
+    border: 2px solid var(--borde-rosa);
+    font-family: var(--fuente-cuerpo);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-left: 6px;
+}
+
+.btn-idioma:hover {
+    background-color: var(--rosa-suave);
+    transform: scale(1.05);
+}
+
+/* Encabezado / Hero con movimiento suave de fondo */
+@keyframes zoomSuave {
+    0% { background-size: 100%; }
+    50% { background-size: 106%; }
+    100% { background-size: 100%; }
+}
+
+.hero-sjr {
+    background: linear-gradient(135deg, rgba(107, 48, 68, 0.88), rgba(74, 30, 45, 0.92)),
+                url('../imagenes/portada.jpg') center/cover no-repeat;
+    color: #ffffff;
+    text-align: center;
+    padding: 65px 20px;
+    animation: zoomSuave 18s ease-in-out infinite;
+}
+
+.hero-sjr.compacto {
+    padding: 45px 20px;
+}
+
+.hero-sjr .badge {
+    display: inline-block;
+    font-family: var(--fuente-acento);
+    font-size: 1.35rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 3px 16px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.hero-sjr h1 {
+    margin: 0 0 10px;
+    font-size: 2.5rem;
+    font-style: italic;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.hero-sjr p {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    opacity: 0.95;
+}
+
+/* Contenedores y Tarjetas */
+.contenedor {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.grid-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+    margin-top: 25px;
+}
+
+.tarjeta {
+    background: #ffffff;
+    border: 1px solid var(--borde-rosa);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 6px 16px rgba(107, 48, 68, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(107, 48, 68, 0.14);
+}
+
+.tarjeta h3 {
+    margin-top: 0;
+    color: var(--vino);
+    font-size: 1.28rem;
+}
+
+.tarjeta p {
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+}
+
+/* Movimiento en imágenes de todas las páginas */
+.img-animada-box {
+    width: 100%;
+    height: 190px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    position: relative;
+    background-color: #ead5dc;
+}
+
+.img-animada-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.4s ease;
+}
+
+.tarjeta:hover .img-animada-box img,
+.img-animada-box:hover img {
+    transform: scale(1.1) rotate(0.8deg);
+    filter: brightness(1.04);
+}
+
+/* Tarjeta Interactiva de Lugares (Sube la imagen al tocar/pasar y muestra transporte) */
+.tarjeta-lugar-interactiva {
+    cursor: pointer;
+}
+
+.visor-interactivo {
+    position: relative;
+    width: 100%;
+    height: 210px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    background-color: var(--vino-oscuro);
+}
+
+.visor-interactivo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.panel-transporte {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(107, 48, 68, 0.96), rgba(74, 30, 45, 0.98));
+    color: #ffffff;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.panel-transporte h4 {
+    font-family: var(--fuente-titulo);
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    color: #ffdce7;
+}
+
+.panel-transporte p {
+    color: #ffffff;
+    font-size: 0.88rem;
+    margin: 0;
+    line-height: 1.45;
+}
+
+/* Al pasar el cursor o tocar (clase .activo-transporte) la imagen sube y sale el transporte */
+.tarjeta-lugar-interactiva:hover .visor-interactivo img,
+.tarjeta-lugar-interactiva.activo-transporte .visor-interactivo img {
+    transform: translateY(-100%) scale(1.06);
+}
+
+.tarjeta-lugar-interactiva:hover .panel-transporte,
+.tarjeta-lugar-interactiva.activo-transporte .panel-transporte {
+    transform: translateY(0);
+}
+
+.pista-tocar {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(74, 30, 45, 0.85);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.firma-acento {
+    font-family: var(--fuente-acento);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--vino);
+}
+
+.etiqueta {
+    display: inline-block;
+    background-color: var(--rosa-suave);
+    color: var(--vino);
+    border: 1px solid var(--borde-rosa);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+    align-self: flex-start;
+}
+
+/* Botones */
+.boton {
+    display: inline-block;
+    background-color: var(--vino);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.boton:hover {
+    background-color: var(--vino-oscuro);
+    transform: translateY(-2px);
+}
+
+.boton-secundario {
+    background-color: var(--vino-claro);
+}
+
+/* Tabla de Horarios */
+.tabla-horarios {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.tabla-horarios th {
+    font-family: var(--fuente-titulo);
+    background-color: var(--vino);
+    color: #ffffff;
+    text-align: left;
+    padding: 14px 16px;
+}
+
+.tabla-horarios td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--borde-rosa);
+}
+
+.tabla-horarios tr:hover {
+    background-color: var(--rosa-suave);
+}
+
+/* Footer */
+footer.pie-pagina {
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 50px;
+    background-color: #ffffff;
+    border-top: 1px solid var(--borde-rosa);
+    color: var(--vino);
+    font-family: var(--fuente-acento);
+    font-size: 1.4rem;
+    font-weight: 700;
+}

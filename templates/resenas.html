@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reseñas - San José del Rincón</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+    <header class="hero-sjr compacto">
+        <h1 data-es="Reseñas de Visitantes" data-en="Visitor Reviews">Reseñas de Visitantes</h1>
+        <p data-es="Comparte tu experiencia y lee opiniones sobre los 8 lugares de San José del Rincón" data-en="Share your experience and read reviews about the 8 places in San José del Rincón">Comparte tu experiencia y lee opiniones sobre los 8 lugares de San José del Rincón</p>
+    </header>
+
+    <nav class="menu-principal">
+        <a href="{{ url_for('pagina_principal') }}" data-es="Inicio" data-en="Home">Inicio</a>
+        <a href="{{ url_for('lugares') }}" data-es="Lugares turísticos" data-en="Tourist Places">Lugares turísticos</a>
+        <a href="{{ url_for('ubicaciones') }}" data-es="Ubicaciones" data-en="Locations">Ubicaciones</a>
+        <a href="{{ url_for('horarios') }}" data-es="Horarios" data-en="Schedules">Horarios</a>
+        <a href="{{ url_for('hospedaje') }}" data-es="Hospedaje" data-en="Lodging">Hospedaje</a>
+        <a href="{{ url_for('servicios') }}" data-es="Servicios" data-en="Services">Servicios</a>
+        <a href="{{ url_for('resenas') }}" class="activo" data-es="Reseñas" data-en="Reviews">Reseñas</a>
+        <a href="{{ url_for('informacion') }}" data-es="Información" data-en="Information">Información</a>
+        <button id="btn-idioma" class="btn-idioma">🌐 English</button>
+    </nav>
+
+    <main class="contenedor">
+        <section class="tarjeta">
+            <h2 style="color: var(--vino); margin-top: 0;" data-es="Escribe tu reseña" data-en="Write your review">Escribe tu reseña</h2>
+            <form id="form-resena">
+                <div style="margin-bottom: 14px;">
+                    <label for="lugar" style="display: block; font-weight: 600; margin-bottom: 6px;" data-es="Lugar visitado:" data-en="Visited place:">Lugar visitado:</label>
+                    <select id="lugar" required style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--borde-rosa); font-family: var(--fuente-cuerpo);">
+                        <option value="" data-es="Selecciona un destino..." data-en="Select a destination...">Selecciona un destino...</option>
+                        <option value="San José Centro">San José Centro</option>
+                        <option value="Parroquia del Señor San José">Parroquia del Señor San José</option>
+                        <option value="Santuario La Mesa">Santuario La Mesa</option>
+                        <option value="Ex Hac. San Onofre">Ex Hac. San Onofre</option>
+                        <option value="Ex Hac. La Providencia">Ex Hac. La Providencia</option>
+                        <option value="UMA Las Rosas">UMA Las Rosas</option>
+                        <option value="Lienzo Charro">Lienzo Charro</option>
+                        <option value="San Antonio Pueblo Nuevo">San Antonio Pueblo Nuevo</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 14px;">
+                    <label for="autor" style="display: block; font-weight: 600; margin-bottom: 6px;" data-es="Tu nombre:" data-en="Your name:">Tu nombre:</label>
+                    <input type="text" id="autor" placeholder="Escribe tu nombre" data-es="Escribe tu nombre" data-en="Enter your name" required style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--borde-rosa); font-family: var(--fuente-cuerpo);">
+                </div>
+
+                <div style="margin-bottom: 14px;">
+                    <label for="calificacion" style="display: block; font-weight: 600; margin-bottom: 6px;" data-es="Calificación:" data-en="Rating:">Calificación:</label>
+                    <select id="calificacion" required style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--borde-rosa); font-family: var(--fuente-cuerpo);">
+                        <option value="⭐⭐⭐⭐⭐ (5/5)">⭐⭐⭐⭐⭐ Excelente / Excellent</option>
+                        <option value="⭐⭐⭐⭐ (4/5)">⭐⭐⭐⭐ Muy bueno / Very good</option>
+                        <option value="⭐⭐⭐ (3/5)">⭐⭐⭐ Bueno / Good</option>
+                        <option value="⭐⭐ (2/5)">⭐⭐ Regular / Fair</option>
+                        <option value="⭐ (1/5)">⭐ Mejorable / Poor</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <label for="comentario" style="display: block; font-weight: 600; margin-bottom: 6px;" data-es="Comentario:" data-en="Comment:">Comentario:</label>
+                    <textarea id="comentario" rows="4" placeholder="¿Qué fue lo que más te gustó de este lugar?" data-es="¿Qué fue lo que más te gustó de este lugar?" data-en="What did you like most about this place?" required style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--borde-rosa); font-family: var(--fuente-cuerpo);"></textarea>
+                </div>
+
+                <button type="submit" class="boton" data-es="Publicar reseña" data-en="Post review">Publicar reseña</button>
+            </form>
+        </section>
+
+        <section style="margin-top: 32px;">
+            <h2 style="color: var(--vino);" data-es="Opiniones recientes" data-en="Recent reviews">Opiniones recientes</h2>
+            <div id="lista-resenas" class="grid-tarjetas">
+                <article class="tarjeta">
+                    <div>
+                        <span class="etiqueta">⭐⭐⭐⭐⭐ (5/5)</span>
+                        <h3>Santuario La Mesa</h3>
+                        <p data-es="Un bosque espectacular con aire muy limpio y senderos tranquilos para ir en familia." data-en="A spectacular forest with very clean air and peaceful trails for families.">Un bosque espectacular con aire muy limpio y senderos tranquilos para ir en familia.</p>
+                    </div>
+                    <span class="firma-acento">Por: Visitante</span>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        <p data-es="© 2026 · Turismo San José del Rincón" data-en="© 2026 · San José del Rincón Tourism">&copy; 2026 · Turismo San José del Rincón</p>
+    </footer>
+
+    <script>
+        var form = document.getElementById('form-resena');
+        var lista = document.getElementById('lista-resenas');
+
+        form.addEventListener('submit', function(evento) {
+            evento.preventDefault();
+
+            var lugar = document.getElementById('lugar').value;
+            var autor = document.getElementById('autor').value;
+            var calificacion = document.getElementById('calificacion').value;
+            var comentario = document.getElementById('comentario').value;
+
+            var tarjeta = document.createElement('article');
+            tarjeta.className = 'tarjeta';
+            tarjeta.innerHTML = '<div>' +
+                                    '<span class="etiqueta">' + calificacion + '</span>' +
+                                    '<h3>' + lugar + '</h3>' +
+                                    '<p>"' + comentario + '"</p>' +
+                                '</div>' +
+                                '<span class="firma-acento">Por: ' + autor + '</span>';
+
+            lista.prepend(tarjeta);
+            form.reset();
+        });
+    </script>
+    <script src="{{ url_for('static', filename='js/traductor.js') }}"></script>
+</body>
+</html>

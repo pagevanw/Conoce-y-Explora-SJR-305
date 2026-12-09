@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubicaciones - San José del Rincón</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+    <header class="hero-sjr compacto">
+        <h1 data-es="Ubicaciones y Rutas" data-en="Locations & Routes">Ubicaciones y Rutas</h1>
+        <p data-es="Localiza cada uno de los 8 destinos turísticos en Google Maps" data-en="Locate each of the 8 tourist destinations on Google Maps">Localiza cada uno de los 8 destinos turísticos en Google Maps</p>
+    </header>
+
+    <nav class="menu-principal">
+        <a href="{{ url_for('pagina_principal') }}" data-es="Inicio" data-en="Home">Inicio</a>
+        <a href="{{ url_for('lugares') }}" data-es="Lugares turísticos" data-en="Tourist Places">Lugares turísticos</a>
+        <a href="{{ url_for('ubicaciones') }}" class="activo" data-es="Ubicaciones" data-en="Locations">Ubicaciones</a>
+        <a href="{{ url_for('horarios') }}" data-es="Horarios" data-en="Schedules">Horarios</a>
+        <a href="{{ url_for('hospedaje') }}" data-es="Hospedaje" data-en="Lodging">Hospedaje</a>
+        <a href="{{ url_for('servicios') }}" data-es="Servicios" data-en="Services">Servicios</a>
+        <a href="{{ url_for('resenas') }}" data-es="Reseñas" data-en="Reviews">Reseñas</a>
+        <a href="{{ url_for('informacion') }}" data-es="Información" data-en="Information">Información</a>
+        <button id="btn-idioma" class="btn-idioma">🌐 English</button>
+    </nav>
+
+    <main class="contenedor">
+        <div class="grid-tarjetas">
+            <article class="tarjeta">
+                <div>
+                    <div class="img-animada-box"><img src="{{ url_for('static', filename='imagenes/cabecera_municipal.jpg') }}" alt="San José Centro"></div>
+                    <h3>📍 San José Centro</h3>
+                    <p data-es="Zona Centro, Cabecera Municipal, San José del Rincón, Méx." data-en="Downtown Area, Municipal Seat, San José del Rincón, Mex.">Zona Centro, Cabecera Municipal, San José del Rincón, Méx.</p>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=San+Jose+del+Rincon+Centro+Estado+de+Mexico" target="_blank" rel="noopener noreferrer" class="boton" data-es="Abrir en Google Maps" data-en="Open in Google Maps">Abrir en Google Maps</a>
+            </article>
+
+            <article class="tarjeta">
+                <div>
+                    <div class="img-animada-box"><img src="{{ url_for('static', filename='imagenes/parroquia.jpg') }}" alt="Parroquia del Señor San José"></div>
+                    <h3>📍 Parroquia del Señor San José</h3>
+                    <p data-es="Frente a la Plaza Principal, Cabecera Municipal." data-en="In front of the Main Square, Municipal Seat.">Frente a la Plaza Principal, Cabecera Municipal.</p>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Parroquia+del+Senor+San+Jose+San+Jose+del+Rincon" target="_blank" rel="noopener noreferrer" class="boton" data-es="Abrir en Google Maps" data-en="Open in Google Maps">Abrir en Google Maps</a>
+            </article>
+
+            <article class="tarjeta">
+                <div>
+                    <div class="img-animada-box"><img src="{{ url_for('static', filename='imagenes/santuario.jpg') }}" alt="Santuario La Mesa"></div>
+                    <h3>📍 Santuario La Mesa</h3>
+                    <p data-es="Ejido La Mesa, zona boscosa de la Reserva Monarca." data-en="Ejido La Mesa, wooded area of the Monarch Reserve.">Ejido La Mesa, zona boscosa de la Reserva Monarca.</p>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Santuario+La+Mesa+San+Jose+del+Rincon" target="_blank" rel="noopener noreferrer" class="boton" data-es="Abrir en Google Maps" data-en="Open in Google Maps">Abrir en Google Maps</a>
+            </article>
+
+            <article class="tarjeta">
+                <div>
+                    <div class="img-animada-box"><img src="{{ url_for('static', filename='imagenes/hacienda.jpg') }}" alt="Ex Hac. San Onofre"></div>
+                    <h3>📍 Ex Hacienda San Onofre</h3>
+                    <p data-es="Comunidad San Onofre, San José del Rincón." data-en="San Onofre Community, San José del Rincón.">Comunidad San Onofre, San José del Rincón.</p>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=San+Onofre+San+Jose+del+Rincon" target="_blank" rel="noopener noreferrer" class="boton" data-es="Abrir en Google Maps" data-en="Open in Google Maps">Abrir en Google Maps</a>
+            </article>
+
+            <article class="tarjeta">
+                <div>
+                    <div class="img-animada-box"><img src="{{ url_for('static', filename='imagenes/providencia.jpg') }}" alt="Ex Hac. La Providencia"></div>
+                    <h3>📍 Ex Hacienda La Providencia</h3>
+                    <p data-es="Localidad La Providencia, San José del Rincón." data-en="La Providencia Locality, San José del Rincón.">Localidad La Providencia, San José del Rincón.</p>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=La+Providencia+San+Jose+del+Rincon" target="_blank" rel="noopener noreferrer" class="boton" data-es="Abrir en Google Maps" data-en="Open in Google Maps">Abrir en Google Maps</a>
+            </article>
+
+            <article class="tarjeta">
+                <div>
+                    <div class="img-animada-box"><img src="{{ url_for('static', filename='imagenes/uma.jpg') }}" alt="UMA Las Rosas"></div>
+                    <h3>📍 UMA Las Rosas</h3>
+                    <p data-es="Zona rural y forestal, San José del Rincón." data-en="Rural and forest area, San José del Rincón.">Zona rural y forestal, San José del Rincón.</p>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Las+Rosas+San+Jose+del+Rincon" target="_blank" rel="noopener noreferrer" class="boton" data-es="Abrir en Google Maps" data-en="Open in Google Maps">Abrir en Google Maps</a>
+            </article>
+
+            <article class="tarjeta">
+                <div>
+                    <div class="img-animada-box"><img src="{{ url_for('static', filename='imagenes/lienzo.jpg') }}" alt="Lienzo Charro"></div>
+                    <h3>📍 Lienzo Charro</h3>
+                    <p data-es="Cabecera Municipal, San José del Rincón." data-en="Municipal Seat, San José del Rincón.">Cabecera Municipal, San José del Rincón.</p>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Lienzo+Charro+San+Jose+del+Rincon" target="_blank" rel="noopener noreferrer" class="boton" data-es="Abrir en Google Maps" data-en="Open in Google Maps">Abrir en Google Maps</a>
+            </article>
+
+            <article class="tarjeta">
+                <div>
+                    <div class="img-animada-box"><img src="{{ url_for('static', filename='imagenes/pueblonuevo.jpg') }}" alt="San Antonio Pueblo Nuevo"></div>
+                    <h3>📍 San Antonio Pueblo Nuevo</h3>
+                    <p data-es="Comunidad de San Antonio Pueblo Nuevo, Méx." data-en="San Antonio Pueblo Nuevo Community, Mex.">Comunidad de San Antonio Pueblo Nuevo, Méx.</p>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=San+Antonio+Pueblo+Nuevo+San+Jose+del+Rincon" target="_blank" rel="noopener noreferrer" class="boton" data-es="Abrir en Google Maps" data-en="Open in Google Maps">Abrir en Google Maps</a>
+            </article>
+        </div>
+    </main>
+
+    <footer class="pie-pagina">
+        <p data-es="© 2026 · Turismo San José del Rincón" data-en="© 2026 · San José del Rincón Tourism">&copy; 2026 · Turismo San José del Rincón</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/traductor.js') }}"></script>
+</body>
+</html>

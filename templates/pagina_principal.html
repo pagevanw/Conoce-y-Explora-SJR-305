@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San José del Rincón - Guía Turística</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+    <header class="hero-sjr">
+        <span class="badge" data-es="Estado de México · Tradición Mazahua y Bosques" data-en="State of Mexico · Mazahua Tradition & Forests">Estado de México · Tradición Mazahua y Bosques</span>
+        <h1>San José del Rincón</h1>
+        <p data-es="Un refugio de bosques místicos, santuarios naturales, ex haciendas con historia y tradiciones vivas en el corazón del Estado de México." data-en="A haven of mystical forests, natural sanctuaries, historic haciendas, and living traditions in the heart of the State of Mexico.">Un refugio de bosques místicos, santuarios naturales, ex haciendas con historia y tradiciones vivas en el corazón del Estado de México.</p>
+    </header>
+
+    <nav class="menu-principal">
+        <a href="{{ url_for('pagina_principal') }}" class="activo" data-es="Inicio" data-en="Home">Inicio</a>
+        <a href="{{ url_for('lugares') }}" data-es="Lugares turísticos" data-en="Tourist Places">Lugares turísticos</a>
+        <a href="{{ url_for('ubicaciones') }}" data-es="Ubicaciones" data-en="Locations">Ubicaciones</a>
+        <a href="{{ url_for('horarios') }}" data-es="Horarios" data-en="Schedules">Horarios</a>
+        <a href="{{ url_for('hospedaje') }}" data-es="Hospedaje" data-en="Lodging">Hospedaje</a>
+        <a href="{{ url_for('servicios') }}" data-es="Servicios" data-en="Services">Servicios</a>
+        <a href="{{ url_for('resenas') }}" data-es="Reseñas" data-en="Reviews">Reseñas</a>
+        <a href="{{ url_for('informacion') }}" data-es="Información" data-en="Information">Información</a>
+        <button id="btn-idioma" class="btn-idioma">🌐 English</button>
+    </nav>
+
+    <main class="contenedor">
+        <section class="tarjeta" style="text-align: center;">
+            <div class="img-animada-box" style="height: 290px;">
+                <img src="{{ url_for('static', filename='imagenes/portada.jpg') }}" alt="San José del Rincón">
+            </div>
+            <h2 style="color: var(--vino); margin-top: 0;" data-es="¡Bienvenidos a tu próxima aventura!" data-en="Welcome to your next adventure!">¡Bienvenidos a tu próxima aventura!</h2>
+            <p style="max-width: 780px; margin: 0 auto 20px;" data-es="Descubre los 8 puntos más emblemáticos de nuestro municipio. Desde el hogar invernal de la Mariposa Monarca hasta construcciones históricas llenas de cultura y hospitalidad." data-en="Discover the 8 most iconic spots in our municipality. From the winter home of the Monarch Butterfly to historic landmarks full of culture and hospitality.">
+                Descubre los 8 puntos más emblemáticos de nuestro municipio. Desde el hogar invernal de la Mariposa Monarca hasta construcciones históricas llenas de cultura y hospitalidad.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+                <a href="{{ url_for('lugares') }}" class="boton" data-es="Explorar los 8 lugares" data-en="Explore the 8 places">Explorar los 8 lugares</a>
+                <a href="{{ url_for('hospedaje') }}" class="boton boton-secundario" data-es="Ver hospedaje" data-en="View lodging">Ver hospedaje</a>
+            </div>
+        </section>
+
+        <section class="grid-tarjetas">
+            <article class="tarjeta">
+                <div>
+                    <div class="img-animada-box">
+                        <img src="{{ url_for('static', filename='imagenes/santuario.jpg') }}" alt="Lugares Turísticos">
+                    </div>
+                    <span class="etiqueta" data-es="Atractivos" data-en="Attractions">Atractivos</span>
+                    <h3 data-es="🌲 Lugares y Transporte" data-en="🌲 Places & Transport">🌲 Lugares y Transporte</h3>
+                    <p data-es="Toca cada destino para descubrir qué transporte tomar y cómo llegar fácilmente." data-en="Tap each destination to discover which transport to take and how to get there easily.">Toca cada destino para descubrir qué transporte tomar y cómo llegar fácilmente.</p>
+                </div>
+                <a href="{{ url_for('lugares') }}" class="boton" data-es="Ver lugares" data-en="See places">Ver lugares</a>
+            </article>
+
+            <article class="tarjeta">
+                <div>
+                    <div class="img-animada-box">
+                        <img src="{{ url_for('static', filename='imagenes/portada.jpg') }}" alt="Hospedaje">
+                    </div>
+                    <span class="etiqueta" data-es="Descanso" data-en="Stay">Descanso</span>
+                    <h3 data-es="🏡 Cabañas y Hospedaje" data-en="🏡 Cabins & Lodging">🏡 Cabañas y Hospedaje</h3>
+                    <p data-es="Encuentra cabañas en el bosque, posadas y hoteles cómodos para tu estancia." data-en="Find forest cabins, inns, and comfortable hotels for your stay.">Encuentra cabañas en el bosque, posadas y hoteles cómodos para tu estancia.</p>
+                </div>
+                <a href="{{ url_for('hospedaje') }}" class="boton" data-es="Ver hospedaje" data-en="See lodging">Ver hospedaje</a>
+            </article>
+
+            <article class="tarjeta">
+                <div>
+                    <div class="img-animada-box">
+                        <img src="{{ url_for('static', filename='imagenes/santuario.jpg') }}" alt="Reseñas">
+                    </div>
+                    <span class="etiqueta" data-es="Comunidad" data-en="Community">Comunidad</span>
+                    <h3 data-es="⭐ Reseñas y Horarios" data-en="⭐ Reviews & Schedules">⭐ Reseñas y Horarios</h3>
+                    <p data-es="Consulta los horarios recomendados y comparte tu opinión sobre cada lugar." data-en="Check recommended schedules and share your opinion about each place.">Consulta los horarios recomendados y comparte tu opinión sobre cada lugar.</p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <a href="{{ url_for('resenas') }}" class="boton" data-es="Reseñas" data-en="Reviews">Reseñas</a>
+                    <a href="{{ url_for('horarios') }}" class="boton boton-secundario" data-es="Horarios" data-en="Schedules">Horarios</a>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        <p data-es="© 2026 · Turismo San José del Rincón" data-en="© 2026 · San José del Rincón Tourism">&copy; 2026 · Turismo San José del Rincón</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/traductor.js') }}"></script>
+</body>
+</html>

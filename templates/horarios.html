@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios - San José del Rincón</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+    <header class="hero-sjr compacto">
+        <h1 data-es="Horarios de Visita" data-en="Visiting Hours">Horarios de Visita</h1>
+        <p data-es="Planifica tu recorrido por cada atractivo de San José del Rincón" data-en="Plan your tour across every attraction in San José del Rincón">Planifica tu recorrido por cada atractivo de San José del Rincón</p>
+    </header>
+
+    <nav class="menu-principal">
+        <a href="{{ url_for('pagina_principal') }}" data-es="Inicio" data-en="Home">Inicio</a>
+        <a href="{{ url_for('lugares') }}" data-es="Lugares turísticos" data-en="Tourist Places">Lugares turísticos</a>
+        <a href="{{ url_for('ubicaciones') }}" data-es="Ubicaciones" data-en="Locations">Ubicaciones</a>
+        <a href="{{ url_for('horarios') }}" class="activo" data-es="Horarios" data-en="Schedules">Horarios</a>
+        <a href="{{ url_for('hospedaje') }}" data-es="Hospedaje" data-en="Lodging">Hospedaje</a>
+        <a href="{{ url_for('servicios') }}" data-es="Servicios" data-en="Services">Servicios</a>
+        <a href="{{ url_for('resenas') }}" data-es="Reseñas" data-en="Reviews">Reseñas</a>
+        <a href="{{ url_for('informacion') }}" data-es="Información" data-en="Information">Información</a>
+        <button id="btn-idioma" class="btn-idioma">🌐 English</button>
+    </nav>
+
+    <main class="contenedor">
+        <section class="tarjeta" style="overflow-x: auto;">
+            <h2 style="color: var(--vino); margin-top: 0;" data-es="Horarios orientativos por destino" data-en="Suggested schedules by destination">Horarios orientativos por destino</h2>
+            <table class="tabla-horarios">
+                <thead>
+                    <tr>
+                        <th data-es="Lugar Turístico" data-en="Tourist Place">Lugar Turístico</th>
+                        <th data-es="Días" data-en="Days">Días</th>
+                        <th data-es="Horario Sugerido" data-en="Suggested Hours">Horario Sugerido</th>
+                        <th data-es="Recomendación" data-en="Tip">Recomendación</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>San José Centro</strong></td>
+                        <td data-es="Lunes a Domingo" data-en="Monday to Sunday">Lunes a Domingo</td>
+                        <td>08:00 a.m. - 09:00 p.m.</td>
+                        <td data-es="Ideal los domingos de plaza tradicional." data-en="Ideal on Sundays for the traditional market.">Ideal los domingos de plaza tradicional.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Parroquia del Señor San José</strong></td>
+                        <td data-es="Lunes a Domingo" data-en="Monday to Sunday">Lunes a Domingo</td>
+                        <td>07:00 a.m. - 08:00 p.m.</td>
+                        <td data-es="Respetar horarios de celebraciones religiosas." data-en="Respect religious service schedules.">Respetar horarios de celebraciones religiosas.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Santuario La Mesa</strong></td>
+                        <td data-es="Lunes a Domingo" data-en="Monday to Sunday">Lunes a Domingo</td>
+                        <td>08:00 a.m. - 05:00 p.m.</td>
+                        <td data-es="Temporada Monarca de noviembre a marzo." data-en="Monarch season from November to March.">Temporada Monarca de noviembre a marzo.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ex Hacienda San Onofre</strong></td>
+                        <td data-es="Sábados y Domingos" data-en="Saturdays & Sundays">Sábados y Domingos</td>
+                        <td>09:00 a.m. - 05:00 p.m.</td>
+                        <td data-es="Visitas exteriores y recorridos con luz de día." data-en="Exterior visits and daytime tours.">Visitas exteriores y recorridos con luz de día.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ex Hacienda La Providencia</strong></td>
+                        <td data-es="Sábados y Domingos" data-en="Saturdays & Sundays">Sábados y Domingos</td>
+                        <td>09:00 a.m. - 05:00 p.m.</td>
+                        <td data-es="Se sugiere acudir por la mañana." data-en="Morning visits are recommended.">Se sugiere acudir por la mañana.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>UMA Las Rosas</strong></td>
+                        <td data-es="Martes a Domingo" data-en="Tuesday to Sunday">Martes a Domingo</td>
+                        <td>09:00 a.m. - 04:00 p.m.</td>
+                        <td data-es="Ideal para caminatas guiadas en grupo." data-en="Great for guided group walks.">Ideal para caminatas guiadas en grupo.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lienzo Charro</strong></td>
+                        <td data-es="Fines de semana / Eventos" data-en="Weekends / Events">Fines de semana / Eventos</td>
+                        <td>11:00 a.m. - 06:00 p.m.</td>
+                        <td data-es="Consultar cartelera en fiestas patronales." data-en="Check event schedule during local festivals.">Consultar cartelera en fiestas patronales.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>San Antonio Pueblo Nuevo</strong></td>
+                        <td data-es="Lunes a Domingo" data-en="Monday to Sunday">Lunes a Domingo</td>
+                        <td>08:00 a.m. - 06:00 p.m.</td>
+                        <td data-es="Llevar ropa abrigadora por clima boscoso." data-en="Bring warm clothes due to forest weather.">Llevar ropa abrigadora por clima boscoso.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        <p data-es="© 2026 · Turismo San José del Rincón" data-en="© 2026 · San José del Rincón Tourism">&copy; 2026 · Turismo San José del Rincón</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/traductor.js') }}"></script>
+</body>
+</html>

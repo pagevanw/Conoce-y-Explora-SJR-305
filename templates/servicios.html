@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - San José del Rincón</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+    <header class="hero-sjr compacto">
+        <h1 data-es="Servicios al Visitante" data-en="Visitor Services">Servicios al Visitante</h1>
+        <p data-es="Todo lo que necesitas para una estancia cómoda y segura en el municipio" data-en="Everything you need for a comfortable and safe stay in the municipality">Todo lo que necesitas para una estancia cómoda y segura en el municipio</p>
+    </header>
+
+    <nav class="menu-principal">
+        <a href="{{ url_for('pagina_principal') }}" data-es="Inicio" data-en="Home">Inicio</a>
+        <a href="{{ url_for('lugares') }}" data-es="Lugares turísticos" data-en="Tourist Places">Lugares turísticos</a>
+        <a href="{{ url_for('ubicaciones') }}" data-es="Ubicaciones" data-en="Locations">Ubicaciones</a>
+        <a href="{{ url_for('horarios') }}" data-es="Horarios" data-en="Schedules">Horarios</a>
+        <a href="{{ url_for('hospedaje') }}" data-es="Hospedaje" data-en="Lodging">Hospedaje</a>
+        <a href="{{ url_for('servicios') }}" class="activo" data-es="Servicios" data-en="Services">Servicios</a>
+        <a href="{{ url_for('resenas') }}" data-es="Reseñas" data-en="Reviews">Reseñas</a>
+        <a href="{{ url_for('informacion') }}" data-es="Información" data-en="Information">Información</a>
+        <button id="btn-idioma" class="btn-idioma">🌐 English</button>
+    </nav>
+
+    <main class="contenedor">
+        <div class="grid-tarjetas">
+            <article class="tarjeta">
+                <div>
+                    <div class="img-animada-box"><img src="{{ url_for('static', filename='imagenes/Gastronomía.jpg') }}" alt="Gastronomía"></div>
+                    <span class="etiqueta" data-es="Sabor Local" data-en="Local Flavor">Sabor Local</span>
+                    <h3 data-es="🍲 Gastronomía Tradicional" data-en="🍲 Traditional Gastronomy">🍲 Gastronomía Tradicional</h3>
+                    <p data-es="Fondas y cocinas locales con barbacoa, mole, quesadillas de comal, trucha arcoíris y bebidas tradicionales." data-en="Local eateries serving barbacoa, mole, handmade quesadillas, rainbow trout, and traditional drinks.">Fondas y cocinas locales con barbacoa, mole, quesadillas de comal, trucha arcoíris y bebidas tradicionales.</p>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <div>
+                    <div class="img-animada-box"><img src="{{ url_for('static', filename='imagenes/Guías.jpg') }}" alt="Guías Comunitarios"></div>
+                    <span class="etiqueta" data-es="Aventura" data-en="Adventure">Aventura</span>
+                    <h3 data-es="🧭 Guías Comunitarios" data-en="🧭 Community Guides">🧭 Guías Comunitarios</h3>
+                    <p data-es="Habitantes capacitados en los ejidos y santuarios que acompañan los recorridos por senderos y miradores." data-en="Trained local residents in the sanctuaries who lead tours along forest trails and viewpoints.">Habitantes capacitados en los ejidos y santuarios que acompañan los recorridos por senderos y miradores.</p>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <div>
+                    <div class="img-animada-box"><img src="{{ url_for('static', filename='imagenes/Artesanías.jpg') }}" alt="Artesanías"></div>
+                    <span class="etiqueta" data-es="Cultura" data-en="Culture">Cultura</span>
+                    <h3 data-es="🧶 Artesanías Mazahuas" data-en="🧶 Mazahua Crafts">🧶 Artesanías Mazahuas</h3>
+                    <p data-es="Venta de textiles bordados a mano, prendas de lana y piezas artesanales en el centro y comunidades." data-en="Hand-embroidered textiles, wool garments, and artisanal pieces sold downtown and in communities.">Venta de textiles bordados a mano, prendas de lana y piezas artesanales en el centro y comunidades.</p>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <div>
+                    <div class="img-animada-box"><img src="{{ url_for('static', filename='imagenes/transporte.jpg') }}" alt="Transporte"></div>
+                    <span class="etiqueta" data-es="Movilidad" data-en="Mobility">Movilidad</span>
+                    <h3 data-es="🚐 Transporte y Estacionamiento" data-en="🚐 Transport & Parking">🚐 Transporte y Estacionamiento</h3>
+                    <p data-es="Bases de taxis y transporte colectivo en San José Centro hacia las comunidades, además de estacionamientos." data-en="Taxi stands and public vans in San José Centro heading to communities, plus parking areas.">Bases de taxis y transporte colectivo en San José Centro hacia las comunidades, además de estacionamientos.</p>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="pie-pagina">
+        <p data-es="© 2026 · Turismo San José del Rincón" data-en="© 2026 · San José del Rincón Tourism">&copy; 2026 · Turismo San José del Rincón</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/traductor.js') }}"></script>
+</body>
+</html>
